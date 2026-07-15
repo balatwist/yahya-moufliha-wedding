@@ -379,7 +379,15 @@
         <label for="msg">Message / Du'a (optional)</label>
         <textarea id="msg" placeholder="Share a prayer or a note for the couple"></textarea>
         <div class="btnrow" style="margin-top:22px">
-          <button type="submit" class="btn">&#128172; Send RSVP via WhatsApp</button>
+          <button type="submit" class="btn">&#128172; Prepare My RSVP</button>
+        </div>
+        <div id="sendArea" style="display:none;margin-top:20px">
+          <p style="text-align:center;color:var(--brown);font-size:16px;margin-bottom:12px">
+            Almost done! Please tap to send your RSVP on WhatsApp <b>to both hosts</b>:</p>
+          <div class="btnrow">
+            <a id="wa1" class="btn" target="_blank" rel="noopener">&#128172; Send to 914&#8209;494&#8209;6917</a>
+            <a id="wa2" class="btn" target="_blank" rel="noopener">&#128172; Send to 646&#8209;284&#8209;3498</a>
+          </div>
         </div>
         <p class="thanks" id="thanks">Jazakumullahu khairan — we can't wait to celebrate with you!</p>
       </form>
@@ -401,7 +409,7 @@
   var WEDDING = new Date('2026-08-22T16:00:00-04:00'); // 4:00 PM, Bronx (EDT)
   var MAPS_URL = 'https://www.google.com/maps/dir/?api=1&destination=' +
                  encodeURIComponent('Al Haram Masjid, 3134 E 205th St, Bronx, NY');
-  var RSVP_WHATSAPP = '19143161796'; // Alhaji Tawfiq
+  var RSVP_NUMBERS = ['19144946917', '16462843498']; // RSVP goes to both, on WhatsApp
 
   // ------- nav -------
   var nav = document.getElementById('nav');
@@ -469,8 +477,10 @@
       'Guests: '+encodeURIComponent(guests)+'%0A'+
       'Attending: '+encodeURIComponent(attend)+
       (msg?('%0AMessage: '+encodeURIComponent(msg)):'');
+    document.getElementById('wa1').href='https://wa.me/'+RSVP_NUMBERS[0]+'?text='+text;
+    document.getElementById('wa2').href='https://wa.me/'+RSVP_NUMBERS[1]+'?text='+text;
+    document.getElementById('sendArea').style.display='block';
     document.getElementById('thanks').style.display='block';
-    window.open('https://wa.me/'+RSVP_WHATSAPP+'?text='+text,'_blank');
   });
 
   // ------- falling petals in hero -------
