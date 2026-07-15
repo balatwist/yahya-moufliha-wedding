@@ -472,13 +472,14 @@
     var guests=document.getElementById('guests').value||'1';
     var attend=document.getElementById('attend').value;
     var msg=document.getElementById('msg').value.trim();
-    var text='*Wedding RSVP — Yahya & Moufliha*%0A'+
-      'Name: '+encodeURIComponent(name)+'%0A'+
-      'Guests: '+encodeURIComponent(guests)+'%0A'+
-      'Attending: '+encodeURIComponent(attend)+
-      (msg?('%0AMessage: '+encodeURIComponent(msg)):'');
-    document.getElementById('wa1').href='https://wa.me/'+RSVP_NUMBERS[0]+'?text='+text;
-    document.getElementById('wa2').href='https://wa.me/'+RSVP_NUMBERS[1]+'?text='+text;
+    var text='*Wedding RSVP — Yahya & Moufliha*\n'+
+      'Name: '+name+'\n'+
+      'Guests: '+guests+'\n'+
+      'Attending: '+attend+
+      (msg?('\nMessage: '+msg):'');
+    var enc=encodeURIComponent(text); // encode the WHOLE message (handles &, spaces, newlines, etc.)
+    document.getElementById('wa1').href='https://wa.me/'+RSVP_NUMBERS[0]+'?text='+enc;
+    document.getElementById('wa2').href='https://wa.me/'+RSVP_NUMBERS[1]+'?text='+enc;
     document.getElementById('sendArea').style.display='block';
     document.getElementById('thanks').style.display='block';
   });
