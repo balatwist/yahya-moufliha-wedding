@@ -1,2 +1,19 @@
+# Keep this invitation out of search engines...
 User-agent: *
 Disallow: /
+
+# ...but allow messaging/social apps to build a link preview
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
